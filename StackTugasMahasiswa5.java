@@ -49,7 +49,7 @@ public Mahasiswa5 peek() {
     if (!isEmpty()) {
         return stack[top];
     } else {
-        System.out.println("Stack kosong! tidak ada tugas yang bisa dilihat.");
+        System.out.println("Stack kosong! tidak ada tugas yang dikumpulkan.");
         return null;
     }
 }
@@ -72,5 +72,20 @@ public Mahasiswa5 lihatBawah() {
 
 public int jumlahTugas() {
     return top + 1;
+}
+
+public String konversiDesimalKeBiner(int nilai) {
+    StackKonversi5 stack = new StackKonversi5();
+    while (nilai > 0) {
+        int sisa = nilai % 2;
+        stack.push(sisa);
+        nilai = nilai / 2;
+    }
+
+    String biner = new String();
+    while (!stack.isEmpty()) {
+        biner += stack.pop();
+    }
+    return biner;
 }
 } 
